@@ -7,6 +7,7 @@
 **A fast, lightweight macOS menu bar manager with a glossy Liquid Glass grid.**  
 100% Free & Open Source — No Subscriptions, No Telemetry, Zero Bloat.
 
+[![Build](https://github.com/KUNAL8797/MenuDrop/actions/workflows/build.yml/badge.svg)](https://github.com/KUNAL8797/MenuDrop/actions/workflows/build.yml)
 [![macOS](https://img.shields.io/badge/macOS-15%20%7C%2026%20%7C%2027-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/KUNAL8797/MenuDrop)
 [![Swift](https://img.shields.io/badge/Swift-6.0-F05138?style=for-the-badge&logo=swift&logoColor=white)](https://swift.org)
 [![Price](https://img.shields.io/badge/Free-Open%20Source-22C55E?style=for-the-badge)](LICENSE)
