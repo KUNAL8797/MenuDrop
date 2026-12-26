@@ -465,20 +465,21 @@ final class MenuBarManager: ObservableObject {
         }
     }
 
-    /// Triggers a click on the selected hidden menu bar item.
-    /// Temporarily reveals the menu bar so the item is on-screen, then clicks it via AXPress or CGEvent.
+    /// Opens/activates the selected app or triggers its menu bar item when clicked in the drawer.
     func activateItem(_ item: MenuBarItemInfo, closePanel: () -> Void) {
         closePanel()
 
         let wasHidden = isHidden
-        if wasHidden {
+        if wasHidden && !isMacOS27OrLater {
             isHidden = false
             updateChevronIcon()
         }
 
         Task { @MainActor in
-            // Wait for WindowServer / AppKit to reposition the un-hidden status item onto the menu bar.
-            try? await Task.sleep(for: .milliseconds(160))
+            if wasHidden && !isMacOS27OrLater {
+                // Wait for WindowServer / AppKit to reposition the un-hidden status item onto the menu bar.
+                try? await Task.sleep(for: .milliseconds(160))
+            }
 
             if let axElement = item.axElement {
                 let err = AXUIElementPerformAction(axElement, kAXPressAction as CFString)
@@ -487,13 +488,26 @@ final class MenuBarManager: ObservableObject {
                     let freshFrame = axFrame(of: axElement)
                     if freshFrame.width > 0 && freshFrame.minX >= 0 {
                         simulateLeftClick(at: CGPoint(x: freshFrame.midX, y: freshFrame.midY))
-                    } else if let app = NSRunningApplication(processIdentifier: item.pid) {
-                        app.activate()
+                    } else {
+                        openOrActivateApp(item)
                     }
                 }
-            } else if let app = NSRunningApplication(processIdentifier: item.pid) {
-                app.activate()
+            } else {
+                openOrActivateApp(item)
             }
+        }
+    }
+
+    private func openOrActivateApp(_ item: MenuBarItemInfo) {
+        let runningApp = NSRunningApplication(processIdentifier: item.pid)
+            ?? item.bundleIdentifier.flatMap { NSRunningApplication.runningApplications(withBundleIdentifier: $0).first }
+
+        if let bundleURL = runningApp?.bundleURL ?? item.bundleIdentifier.flatMap({ NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) }) {
+            let config = NSWorkspace.OpenConfiguration()
+            config.activates = true
+            NSWorkspace.shared.openApplication(at: bundleURL, configuration: config)
+        } else {
+            runningApp?.activate(options: [.activateAllWindows])
         }
     }
 
