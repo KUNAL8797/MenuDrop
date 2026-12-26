@@ -18,6 +18,12 @@
 
 `MenuDrop` keeps your macOS menu bar clean by gathering menu bar extras—and optionally all running applications—into a floating, glossy **Liquid Glass** grid anchored directly beneath a custom vector chevron.
 
+## Screenshots
+
+| All Apps Mode | Menu Bar Mode | Transparency & Launch at Login |
+| :---: | :---: | :---: |
+| <img src="Assets/Screenshots/all-apps.png" alt="All Apps Mode" width="260" /> | <img src="Assets/Screenshots/menu-bar.png" alt="Menu Bar Mode" width="240" /> | <img src="Assets/Screenshots/appearance-settings.png" alt="Appearance & Launch at Login" width="240" /> |
+
 ---
 
 ## Features
