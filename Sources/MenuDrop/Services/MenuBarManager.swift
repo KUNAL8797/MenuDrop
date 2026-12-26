@@ -143,9 +143,7 @@ final class MenuBarManager: ObservableObject {
         toggleStatusItem = NSStatusBar.system.statusItem(withLength: 28)
         toggleStatusItem.autosaveName = "MenuDrop.Toggle"
         if let button = toggleStatusItem.button {
-            let image = NSImage(systemSymbolName: "chevron.down", accessibilityDescription: "MenuDrop")
-            image?.isTemplate = true
-            button.image = image
+            button.image = makeCustomChevronImage(pointingUp: false)
             button.imagePosition = .imageRight
             button.target = self
             button.action = #selector(handleToggleClick)
@@ -197,10 +195,34 @@ final class MenuBarManager: ObservableObject {
 
     func updateChevronIcon() {
         guard let button = toggleStatusItem?.button else { return }
-        let symbolName = isPanelVisible ? "chevron.up" : "chevron.down"
-        let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: "MenuDrop")
-        image?.isTemplate = true
-        button.image = image
+        button.image = makeCustomChevronImage(pointingUp: isPanelVisible)
+    }
+
+    /// Draws a custom, copyright-free vector chevron template image for the menu bar.
+    private func makeCustomChevronImage(pointingUp: Bool) -> NSImage {
+        let size = NSSize(width: 16, height: 16)
+        let image = NSImage(size: size, flipped: false) { _ in
+            let path = NSBezierPath()
+            path.lineCapStyle = .round
+            path.lineJoinStyle = .round
+            path.lineWidth = 1.9
+
+            if pointingUp {
+                path.move(to: NSPoint(x: 3.5, y: 6.0))
+                path.line(to: NSPoint(x: 8.0, y: 10.5))
+                path.line(to: NSPoint(x: 12.5, y: 6.0))
+            } else {
+                path.move(to: NSPoint(x: 3.5, y: 10.0))
+                path.line(to: NSPoint(x: 8.0, y: 5.5))
+                path.line(to: NSPoint(x: 12.5, y: 10.0))
+            }
+
+            NSColor.labelColor.setStroke()
+            path.stroke()
+            return true
+        }
+        image.isTemplate = true
+        return image
     }
 
     private func updateSpacerLength() {
