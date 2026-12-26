@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import ServiceManagement
 import Combine
 
 /// Manages the menu bar status items (chevron + hiding spacer), discovers other menu bar apps,
@@ -24,6 +25,7 @@ final class MenuBarManager: ObservableObject {
             UserDefaults.standard.set(glassOpacity, forKey: Self.glassOpacityKey)
         }
     }
+    @Published var launchAtLogin: Bool = false
     @Published var isPanelVisible: Bool = false
     @Published var hasAccessibilityPermission: Bool = false
     @Published var hasScreenRecordingPermission: Bool = false
@@ -82,7 +84,25 @@ final class MenuBarManager: ObservableObject {
             self.knownMenuBarApps = savedKnown
         }
         checkPermissions()
+        refreshLaunchAtLoginStatus()
         observeWorkspaceChanges()
+    }
+
+    func refreshLaunchAtLoginStatus() {
+        launchAtLogin = (SMAppService.mainApp.status == .enabled)
+    }
+
+    func toggleLaunchAtLogin() {
+        do {
+            if SMAppService.mainApp.status == .enabled {
+                try SMAppService.mainApp.unregister()
+            } else {
+                try SMAppService.mainApp.register()
+            }
+        } catch {
+            // Status will reflect whether registration succeeded.
+        }
+        refreshLaunchAtLoginStatus()
     }
 
     private func observeWorkspaceChanges() {

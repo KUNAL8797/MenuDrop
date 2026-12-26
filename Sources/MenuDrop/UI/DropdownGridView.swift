@@ -224,12 +224,30 @@ struct DropdownGridView: View {
                 .opacity(0.25)
 
             if hoverState.showAppearanceControls {
-                HStack(spacing: 8) {
-                    Image(systemName: "circle.lefthalf.filled")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                    Slider(value: $manager.glassOpacity, in: 0.05...1.0)
-                        .controlSize(.mini)
+                VStack(spacing: 8) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "circle.lefthalf.filled")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                        Slider(value: $manager.glassOpacity, in: 0.05...1.0)
+                            .controlSize(.mini)
+                    }
+
+                    Button {
+                        manager.toggleLaunchAtLogin()
+                    } label: {
+                        HStack {
+                            Image(systemName: manager.launchAtLogin ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 11))
+                                .foregroundStyle(manager.launchAtLogin ? Color.accentColor : .secondary)
+                            Text("Launch at Login")
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(.primary)
+                            Spacer()
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 4)
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
