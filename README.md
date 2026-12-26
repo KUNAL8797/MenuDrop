@@ -89,10 +89,13 @@ This compiles `MenuDrop` in release mode, bundles `dist/MenuDrop.app` with `Asse
 
 ---
 
-## Permissions & macOS 27 Notes
+## Permissions & macOS 27 Setup
 
 - **Accessibility / Device Control and Data Access:** Required to discover menu bar items and trigger clicks on them.
-- **macOS 27 Menu Bar Visibility:** On macOS 27, `MenuBarAgent` controls per-app top-bar visibility in **System Settings → Menu Bar** (accessible via the `⚙︎` button). When you toggle an app off there, `MenuDrop` keeps it cached in `UserDefaults` so you can still open or quit it from the dropdown while running.
+- **Hide Duplicate Icons From the Top Menu Bar (macOS 27):**
+  1. Click the **Gear (`⚙︎`)** button in `MenuDrop` to open **System Settings → Menu Bar**.
+  2. Under **"Allow in the Menu Bar"**, toggle **OFF** the apps you only want inside `MenuDrop` (e.g., OneDrive, Antigravity, etc.).
+  3. `MenuDrop` keeps those apps cached in `UserDefaults`, so they disappear from the top bar while remaining clickable (Open / Quit / Force Quit) inside `MenuDrop`.
 
 ---
 
